@@ -5,6 +5,7 @@ This program finds the shortest walking path between two Notre Dame buildings us
 
 I started this project because ever since freshman year, I have been basically using the same paths to go from my dorm to class buildings. Then this year my friends told me there are some quicker paths that would make me spend less time walking. This motivated me to map the Notre Dame campus and create a pathfinder based on the Dijkstra algorithm to help me find the quickest ways to my classes.
 
+Link to the document where I planned the project: https://docs.google.com/document/d/1uz7pxfeaBNN4nBI4SkkJmqknW3jaVgCGlXxrHxtHmCE/edit?usp=sharing
 ---
 
 ## How to Run
@@ -74,6 +75,25 @@ My bootstrap project was **HW10B**. What changed from it?
 - **Output:** `Cost: $X, Plan: ...` became the buildings with arrows plus total meters, and later the matplotlib map.
 
 ---
+
+## Testing
+
+### Real-life tests (timed walks)
+After the project was ready, I used it to settle some of the discussions I was having with my friend about the quickest paths from my dorm, and I timed the difference by actually walking the paths.
+
+| Route | My usual path | Path the program chose (just an overview, not specifically) | Time saved |
+|---|---|---|---|
+| **Lewis Hall → DeBartolo** | Main Circle, passing the Law School, then turning left | LaFortune, Cushing, DeBartolo | about 5 min |
+| **Lewis Hall → Dillon Hall** | Grotto, Badin, South Dining Hall, Dillon | Main Building, God Quad, Dillon | about 3 min |
+| **Lewis Hall → LaFortune** | By St. Edward's Hall, then the path behind to LaFortune | In front of Main Building, then crossing over to LaFortune | about 3 min |
+
+### Adjacent-building tests
+I also picked buildings that are directly connected and set them as the origin and the goal, to see if the program would take the direct path between them or another route because it's faster.
+
+- I tested buildings around **South Quad**, Lewis and its adjacent buildings and some of the South Quad dorms.
+- Even though these buildings are adjacent, when there was a faster path through another building, the algorithm took that path, because it's actually shorter.
+- I did this about **20 times** with different adjacent buildings, and it worked well.
+
 
 ## Use of AI
 
